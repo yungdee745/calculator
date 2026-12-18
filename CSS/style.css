@@ -1,0 +1,246 @@
+/* ============================================================
+   RESET & GLOBAL
+   ============================================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    --bg-gradient: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+    --calc-bg: #1e293b;
+    --display-bg: #0f172a;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --btn-bg: #334155;
+    --btn-hover: #475569;
+    --btn-operator-bg: #6366f1;
+    --btn-operator-hover: #818cf8;
+    --btn-function-bg: #475569;
+    --btn-function-hover: #64748b;
+    --btn-equals-bg: #10b981;
+    --btn-equals-hover: #34d399;
+    --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    --shadow-btn: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+body.light-mode {
+    --bg-gradient: linear-gradient(145deg, #f1f5f9 0%, #e2e8f0 100%);
+    --calc-bg: #ffffff;
+    --display-bg: #f8fafc;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --btn-bg: #e2e8f0;
+    --btn-hover: #cbd5e1;
+    --btn-operator-bg: #6366f1;
+    --btn-operator-hover: #4f46e5;
+    --btn-function-bg: #cbd5e1;
+    --btn-function-hover: #94a3b8;
+    --btn-equals-bg: #10b981;
+    --btn-equals-hover: #059669;
+    --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+    --shadow-btn: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    transition: background 0.3s;
+}
+
+/* ============================================================
+   CALCULATOR CONTAINER
+   ============================================================ */
+.calculator {
+    width: 100%;
+    max-width: 380px;
+    background: var(--calc-bg);
+    border-radius: 2rem;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-lg);
+    transition: background 0.3s, box-shadow 0.3s;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    0% { scale: 0.9; opacity: 0; }
+    100% { scale: 1; opacity: 1; }
+}
+
+/* Header */
+.calc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.calc-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.theme-toggle {
+    background: var(--btn-bg);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: all 0.2s ease;
+    color: var(--text-primary);
+    box-shadow: var(--shadow-btn);
+}
+
+.theme-toggle:hover {
+    background: var(--btn-hover);
+    transform: scale(1.08);
+}
+
+/* ============================================================
+   DISPLAY
+   ============================================================ */
+.display {
+    background: var(--display-bg);
+    border-radius: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+    text-align: right;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: background 0.3s;
+    overflow: hidden;
+}
+
+.history {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    min-height: 1.2rem;
+    margin-bottom: 0.3rem;
+    word-break: break-all;
+    opacity: 0.8;
+}
+
+.current {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    word-break: break-all;
+    line-height: 1.1;
+    transition: color 0.2s;
+}
+
+.current.flash {
+    animation: flash 0.15s ease;
+}
+
+@keyframes flash {
+    0% { opacity: 0.5; transform: scale(0.98); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* ============================================================
+   KEYPAD
+   ============================================================ */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+}
+
+.btn {
+    padding: 1.1rem 0;
+    border: none;
+    border-radius: 1rem;
+    background: var(--btn-bg);
+    color: var(--text-primary);
+    font-size: 1.35rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+    box-shadow: var(--shadow-btn);
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn:hover {
+    background: var(--btn-hover);
+}
+
+.btn:active {
+    transform: scale(0.94);
+    box-shadow: none;
+}
+
+/* Operator buttons */
+.btn.operator {
+    background: var(--btn-operator-bg);
+    color: white;
+}
+
+.btn.operator:hover {
+    background: var(--btn-operator-hover);
+}
+
+/* Function buttons */
+.btn.function {
+    background: var(--btn-function-bg);
+    color: var(--text-primary);
+}
+
+.btn.function:hover {
+    background: var(--btn-function-hover);
+}
+
+/* Equals button */
+.btn.equals {
+    background: var(--btn-equals-bg);
+    color: white;
+}
+
+.btn.equals:hover {
+    background: var(--btn-equals-hover);
+}
+
+/* Pressed animation for keyboard */
+.btn.pressed {
+    transform: scale(0.94);
+    opacity: 0.8;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 420px) {
+    .calculator {
+        padding: 1.25rem;
+    }
+    .current {
+        font-size: 2rem;
+    }
+    .btn {
+        padding: 1rem 0;
+        font-size: 1.2rem;
+    }
+    .keypad {
+        gap: 0.6rem;
+    }
+}
